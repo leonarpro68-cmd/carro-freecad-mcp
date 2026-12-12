@@ -1,0 +1,147 @@
+{
+  "dxt_version": "0.2",
+  "name": "carro-freecad",
+  "display_name": "Carro FreeCAD",
+  "version": "1.0.0",
+  "description": "Controla FreeCAD desde Claude (puente local XML-RPC).",
+  "long_description": "Servidor MCP que maneja FreeCAD 0.21+ (probado en 1.1) mediante el addon CarroMCP. Sketches, pad, pocket, revolve, redondeos, chaflanes, patrones polares, solidos Part y booleanas, parametros en hoja de calculo, exportacion STEP/STL y capturas. Todo en milimetros y grados.",
+  "author": {
+    "name": "Leonardo Iturriaga"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "${HOME}\\AppData\\Local\\carro-freecad-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${__dirname}/src/server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "fc_status",
+      "description": "Verifica la conexión con FreeCAD y lista los documentos abiertos."
+    },
+    {
+      "name": "fc_new_document",
+      "description": "Crea un documento nuevo y lo activa."
+    },
+    {
+      "name": "fc_open",
+      "description": "Abre un archivo .FCStd (o importa STEP/IGES/STL en un documento nuevo)."
+    },
+    {
+      "name": "fc_save",
+      "description": "Guarda el documento activo. Con path (.FCStd) hace 'guardar como'."
+    },
+    {
+      "name": "fc_export",
+      "description": "Exporta a STEP, IGES, STL, OBJ o BREP según la extensión."
+    },
+    {
+      "name": "fc_screenshot",
+      "description": "Captura la vista 3D a PNG para revisar el modelo a ojo."
+    },
+    {
+      "name": "fc_list_objects",
+      "description": "Árbol del documento activo: nombre, tipo, caja envolvente y volumen."
+    },
+    {
+      "name": "fc_list_edges",
+      "description": "Lista aristas (índice 1-based, tipo, punto medio, largo) de un objeto."
+    },
+    {
+      "name": "fc_list_faces",
+      "description": "Lista caras (índice 1-based, tipo, centro, normal, área) de un objeto."
+    },
+    {
+      "name": "fc_mass_properties",
+      "description": "Volumen, área, centro de masa y masa estimada (densidad por defecto: PLA 1.24)."
+    },
+    {
+      "name": "fc_primitive",
+      "description": "Crea un sólido Part: box | cylinder | sphere | cone | torus."
+    },
+    {
+      "name": "fc_boolean",
+      "description": "Booleana Part entre objetos: cut | fuse | common. Oculta los originales."
+    },
+    {
+      "name": "fc_set_placement",
+      "description": "Mueve/rota un objeto (posición absoluta en mm, rotación en grados)."
+    },
+    {
+      "name": "fc_sketch",
+      "description": "Crea un sketch dentro de un Body de PartDesign con toda su geometría."
+    },
+    {
+      "name": "fc_pad",
+      "description": "Extruye (Pad) un sketch cerrado: agrega material."
+    },
+    {
+      "name": "fc_pocket",
+      "description": "Vacía (Pocket) material con un sketch cerrado. through_all=True atraviesa todo."
+    },
+    {
+      "name": "fc_revolve",
+      "description": "Revoluciona un sketch. axis: V_Axis | H_Axis (ejes del sketch) | X | Y | Z (del Body)."
+    },
+    {
+      "name": "fc_fillet",
+      "description": "Redondeo de aristas (índices de fc_list_edges). Pasá todas en una sola llamada."
+    },
+    {
+      "name": "fc_chamfer",
+      "description": "Chaflán de aristas (índices de fc_list_edges)."
+    },
+    {
+      "name": "fc_pattern_polar",
+      "description": "Patrón circular de una feature de PartDesign alrededor de un eje del Body (X|Y|Z)."
+    },
+    {
+      "name": "fc_parameters",
+      "description": "Lista los parámetros de la hoja 'Parametros' (alias → valor)."
+    },
+    {
+      "name": "fc_set_parameter",
+      "description": "Crea o cambia un parámetro (ej. name='ancho', value='60 mm') y recalcula."
+    },
+    {
+      "name": "fc_bind",
+      "description": "Liga una propiedad a una expresión (ej. 'Parametros.ancho * 2'). Vacío la desliga."
+    },
+    {
+      "name": "fc_delete",
+      "description": "Borra un objeto por nombre (o etiqueta)."
+    },
+    {
+      "name": "fc_recompute",
+      "description": "Fuerza el recálculo y devuelve los objetos con error."
+    },
+    {
+      "name": "fc_execute",
+      "description": "Escotilla: ejecuta Python crudo dentro de FreeCAD (namespace persistente)."
+    }
+  ],
+  "keywords": [
+    "freecad",
+    "cad",
+    "parametrico",
+    "partdesign",
+    "mcp"
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.10.0"
+    }
+  }
+}
